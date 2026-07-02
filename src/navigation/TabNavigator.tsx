@@ -15,6 +15,7 @@ function TabNavigator() {
         headerShown: false,
         tabBarActiveTintColor: '#2563eb',
         tabBarInactiveTintColor: '#64748b',
+        tabBarStyle: { display: 'none' },
       }}>
       <Tab.Screen
         name="Tasks"
