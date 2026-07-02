@@ -1,9 +1,16 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import {
+  Avatar,
+  BottomTabs,
+  Screen,
+  SettingRow,
+  palette,
+} from '../../../components/ui/TaskFlowUI';
 import type {
   AppStackParamList,
   AppTabParamList,
@@ -19,47 +26,63 @@ type Props = CompositeScreenProps<
 >;
 
 function ProfileScreen({ navigation }: Props) {
-  const rootNavigation = navigation.getParent()?.getParent<NativeStackScreenProps<RootStackParamList>['navigation']>();
+  const rootNavigation =
+    navigation.getParent()?.getParent<NativeStackScreenProps<RootStackParamList>['navigation']>();
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Profile</Text>
-      <Text style={styles.body}>Account settings will appear here.</Text>
-      <Pressable style={styles.primaryButton} onPress={() => rootNavigation?.replace('Auth')}>
-        <Text style={styles.primaryButtonText}>Sign out</Text>
-      </Pressable>
-    </View>
+    <Screen padded={false}>
+      <View style={styles.content}>
+        <Text style={styles.title}>Profile</Text>
+        <View style={styles.identity}>
+          <Avatar size={86} editable />
+          <Text style={styles.name}>Alex Johnson</Text>
+          <Text style={styles.email}>alex.johnson@example.com</Text>
+        </View>
+
+        <View style={styles.settings}>
+          <SettingRow icon="user" title="Edit Profile" onPress={() => navigation.navigate('EditProfile')} />
+          <SettingRow icon="lock" title="Change Password" />
+          <SettingRow icon="moon" title="Theme" value="Light" />
+          <SettingRow icon="info" title="About Us" />
+          <SettingRow icon="help-circle" title="Help & Support" />
+          <SettingRow icon="log-out" title="Logout" danger onPress={() => rootNavigation?.replace('Auth')} />
+        </View>
+      </View>
+      <BottomTabs active="profile" onTasks={() => navigation.navigate('Tasks')} />
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  content: {
     flex: 1,
-    justifyContent: 'center',
-    padding: 24,
-    backgroundColor: '#f8fafc',
+    paddingBottom: 86,
+    paddingHorizontal: 22,
+    paddingTop: 26,
   },
   title: {
-    color: '#0f172a',
-    fontSize: 32,
-    fontWeight: '700',
-    marginBottom: 8,
+    color: palette.text,
+    fontSize: 19,
+    fontWeight: '900',
+    textAlign: 'center',
   },
-  body: {
-    color: '#475569',
-    fontSize: 16,
-    marginBottom: 24,
-  },
-  primaryButton: {
+  identity: {
     alignItems: 'center',
-    backgroundColor: '#2563eb',
-    borderRadius: 8,
-    paddingVertical: 14,
+    marginTop: 28,
   },
-  primaryButtonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '700',
+  name: {
+    color: palette.text,
+    fontSize: 22,
+    fontWeight: '900',
+    marginTop: 14,
+  },
+  email: {
+    color: '#8d94a6',
+    fontSize: 12,
+    marginTop: 7,
+  },
+  settings: {
+    marginTop: 34,
   },
 });
 

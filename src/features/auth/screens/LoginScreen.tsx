@@ -2,6 +2,16 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import {
+  AuthFooter,
+  Button,
+  DividerText,
+  Field,
+  GoogleButton,
+  Header,
+  Screen,
+  palette,
+} from '../../../components/ui/TaskFlowUI';
 import type {
   AuthStackParamList,
   RootStackParamList,
@@ -10,63 +20,66 @@ import type {
 type Props = NativeStackScreenProps<AuthStackParamList, 'Login'>;
 
 function LoginScreen({ navigation }: Props) {
-  const rootNavigation = navigation.getParent<NativeStackScreenProps<RootStackParamList>['navigation']>();
+  const rootNavigation =
+    navigation.getParent<NativeStackScreenProps<RootStackParamList>['navigation']>();
 
   return (
-    <View style={styles.container}>
-      {/* <Text style={styles.title}>Welcome back</Text> */}
-      <Text style={styles.body}>Sign in to manage your tasks.</Text>
-      <Pressable style={styles.primaryButton} onPress={() => rootNavigation?.replace('App')}>
-        <Text style={styles.primaryButtonText}>Continue</Text>
+    <Screen scroll contentStyle={styles.content}>
+      <Header onBack={() => navigation.goBack()} />
+      <View style={styles.heading}>
+        <Text style={styles.title}>Welcome Back 👋</Text>
+        <Text style={styles.subtitle}>Login to continue to TaskFlow</Text>
+      </View>
+
+      <Field label="Email" placeholder="Enter your email" />
+      <Field label="Password" placeholder="Enter your password" right="eye" />
+      <Pressable style={styles.forgot} onPress={() => navigation.navigate('ForgotPassword')}>
+        <Text style={styles.forgotText}>Forgot Password?</Text>
       </Pressable>
-      <Pressable style={styles.linkButton} onPress={() => navigation.navigate('Register')}>
-        <Text style={styles.linkText}>Create an account</Text>
-      </Pressable>
-      <Pressable style={styles.linkButton} onPress={() => navigation.navigate('ForgotPassword')}>
-        <Text style={styles.linkText}>Forgot password?</Text>
-      </Pressable>
-    </View>
+
+      <Button title="Login" style={styles.loginButton} onPress={() => rootNavigation?.replace('App')} />
+      <DividerText label="or continue with" />
+      <GoogleButton />
+      <AuthFooter
+        text="Don't have an account?"
+        action="Sign up"
+        onPress={() => navigation.navigate('Register')}
+      />
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    padding: 24,
-    backgroundColor: '#f8fafc',
+  content: {
+    paddingBottom: 32,
+  },
+  heading: {
+    alignItems: 'center',
+    marginBottom: 38,
+    marginTop: 28,
   },
   title: {
-    fontSize: 32,
-    fontWeight: '700',
-    color: '#0f172a',
-    marginBottom: 8,
+    color: palette.text,
+    fontSize: 25,
+    fontWeight: '900',
   },
-  body: {
-    fontSize: 16,
-    color: '#475569',
-    marginBottom: 24,
+  subtitle: {
+    color: '#586070',
+    fontSize: 13,
+    marginTop: 12,
   },
-  primaryButton: {
-    alignItems: 'center',
-    backgroundColor: '#2563eb',
-    borderRadius: 8,
-    paddingVertical: 14,
-    marginBottom: 12,
+  forgot: {
+    alignItems: 'flex-end',
+    marginBottom: 28,
+    marginTop: -6,
   },
-  primaryButtonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '700',
+  forgotText: {
+    color: palette.primary,
+    fontSize: 12,
+    fontWeight: '800',
   },
-  linkButton: {
-    alignItems: 'center',
-    paddingVertical: 10,
-  },
-  linkText: {
-    color: '#2563eb',
-    fontSize: 15,
-    fontWeight: '600',
+  loginButton: {
+    marginTop: 2,
   },
 });
 

@@ -1,9 +1,20 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useColorScheme, View } from 'react-native';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import {
+  Avatar,
+  BottomTabs,
+  FilterButton,
+  FloatingAddButton,
+  Pill,
+  Screen,
+  SearchBar,
+  TaskCard,
+  palette,
+} from '../../../components/ui/TaskFlowUI';
 import type {
   AppStackParamList,
   AppTabParamList,
@@ -17,76 +28,128 @@ type Props = CompositeScreenProps<
 const demoTaskId = 'task-1';
 
 function TaskListScreen({ navigation }: Props) {
+  const dark = useColorScheme() === 'dark';
+
   return (
-    <View style={styles.container}>
-      <View style={styles.headerRow}>
-        <View>
-          <Text style={styles.title}>Tasks</Text>
-          <Text style={styles.body}>Your task list will appear here.</Text>
+    <Screen dark={dark} padded={false}>
+      <View style={styles.content}>
+        <View style={styles.topRow}>
+          <View>
+            <Text style={[styles.greeting, dark && styles.darkText]}>Hello, Alex 👋</Text>
+            <Text style={[styles.question, dark && styles.darkText]}>What are we planning today?</Text>
+          </View>
+          <Avatar size={42} />
         </View>
-        <Pressable style={styles.addButton} onPress={() => navigation.navigate('CreateTask')}>
-          <Text style={styles.addButtonText}>Add</Text>
-        </Pressable>
+
+        <View style={styles.searchRow}>
+          <SearchBar dark={dark} />
+          <FilterButton dark={dark} onPress={() => navigation.navigate('FilterTasks')} />
+        </View>
+
+        <View style={styles.pills}>
+          <Pill label="All" active dark={dark} />
+          <Pill label="To Do" dark={dark} />
+          <Pill label="In Progress" dark={dark} />
+          <Pill label="Completed" dark={dark} />
+        </View>
+
+        <Text style={[styles.sectionTitle, dark && styles.darkText]}>Today</Text>
+        <View style={styles.listGap}>
+          <TaskCard
+            title="Design new landing page"
+            subtitle="UI/UX design for marketing page"
+            time="10:00 AM"
+            starred
+            dark={dark}
+            onPress={() => navigation.navigate('TaskDetail', { taskId: demoTaskId })}
+          />
+          <TaskCard
+            title="Workout"
+            subtitle="Morning workout at gym"
+            time="07:00 AM"
+            checked
+            color={palette.success}
+            dark={dark}
+          />
+          <TaskCard
+            title="Buy groceries"
+            subtitle="Milk, Bread, Eggs, Fruits"
+            time="06:00 PM"
+            color="#d1d6e2"
+            dark={dark}
+          />
+        </View>
+
+        <Text style={[styles.sectionTitle, styles.tomorrow, dark && styles.darkText]}>Tomorrow</Text>
+        <View style={styles.listGap}>
+          <TaskCard
+            title="Team meeting"
+            subtitle="Project discussion with team"
+            time="11:00 AM"
+            dark={dark}
+          />
+          <TaskCard
+            title="Read book"
+            subtitle="Atomic Habits - Chapter 4"
+            time="08:00 PM"
+            color="#d1d6e2"
+            dark={dark}
+          />
+        </View>
       </View>
-      <Pressable
-        style={styles.taskCard}
-        onPress={() => navigation.navigate('TaskDetail', { taskId: demoTaskId })}>
-        <Text style={styles.taskTitle}>Sample task</Text>
-        <Text style={styles.taskMeta}>Tap to view details</Text>
-      </Pressable>
-    </View>
+      <FloatingAddButton onPress={() => navigation.navigate('CreateTask')} />
+      <BottomTabs active="tasks" dark={dark} onProfile={() => navigation.navigate('Profile')} />
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  content: {
     flex: 1,
-    padding: 24,
-    backgroundColor: '#f8fafc',
+    paddingBottom: 86,
+    paddingHorizontal: 16,
+    paddingTop: 16,
   },
-  headerRow: {
-    flexDirection: 'row',
+  topRow: {
     alignItems: 'center',
+    flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 24,
+    marginBottom: 18,
   },
-  title: {
-    fontSize: 32,
+  greeting: {
+    color: palette.text,
+    fontSize: 20,
+    fontWeight: '900',
+  },
+  question: {
+    color: palette.text,
+    fontSize: 13,
     fontWeight: '700',
-    color: '#0f172a',
-  },
-  body: {
-    fontSize: 16,
-    color: '#475569',
     marginTop: 4,
   },
-  addButton: {
-    backgroundColor: '#2563eb',
-    borderRadius: 8,
-    paddingHorizontal: 18,
-    paddingVertical: 10,
+  searchRow: {
+    flexDirection: 'row',
+    marginBottom: 16,
   },
-  addButtonText: {
-    color: '#ffffff',
-    fontSize: 15,
-    fontWeight: '700',
+  pills: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 18,
   },
-  taskCard: {
-    backgroundColor: '#ffffff',
-    borderColor: '#e2e8f0',
-    borderRadius: 8,
-    borderWidth: 1,
-    padding: 18,
+  sectionTitle: {
+    color: palette.text,
+    fontSize: 13,
+    fontWeight: '900',
+    marginBottom: 9,
   },
-  taskTitle: {
-    color: '#0f172a',
-    fontSize: 18,
-    fontWeight: '700',
-    marginBottom: 4,
+  tomorrow: {
+    marginTop: 18,
   },
-  taskMeta: {
-    color: '#64748b',
-    fontSize: 14,
+  listGap: {
+    gap: 10,
+  },
+  darkText: {
+    color: palette.darkText,
   },
 });
 

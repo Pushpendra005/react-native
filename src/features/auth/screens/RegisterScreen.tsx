@@ -1,51 +1,77 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import Feather from 'react-native-vector-icons/Feather';
 
+import {
+  AuthFooter,
+  Button,
+  DividerText,
+  Field,
+  GoogleButton,
+  Header,
+  Screen,
+  palette,
+} from '../../../components/ui/TaskFlowUI';
 import type { AuthStackParamList } from '../../../navigation/navigationTypes';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Register'>;
 
 function RegisterScreen({ navigation }: Props) {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Create account</Text>
-      <Text style={styles.body}>Registration form fields can be added here.</Text>
-      <Pressable style={styles.primaryButton} onPress={() => navigation.goBack()}>
-        <Text style={styles.primaryButtonText}>Back to login</Text>
-      </Pressable>
-    </View>
+    <Screen scroll contentStyle={styles.content}>
+      <Header onBack={() => navigation.goBack()} />
+      <View style={styles.heading}>
+        <View style={styles.titleRow}>
+          <Text style={styles.title}>Create Account</Text>
+          <Feather name="zap" size={22} color={palette.primary} style={styles.titleIcon} />
+        </View>
+        <Text style={styles.subtitle}>Sign up to get started</Text>
+      </View>
+
+      <Field label="Full Name" placeholder="Enter your name" />
+      <Field label="Email" placeholder="Enter your email" />
+      <Field label="Password" placeholder="Enter your password" right="eye" />
+      <Button title="Sign Up" style={styles.button} />
+      <DividerText label="or continue with" />
+      <GoogleButton />
+      <AuthFooter
+        text="Already have an account?"
+        action="Login"
+        onPress={() => navigation.navigate('Login')}
+      />
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    padding: 24,
-    backgroundColor: '#f8fafc',
+  content: {
+    paddingBottom: 32,
+  },
+  heading: {
+    alignItems: 'center',
+    marginBottom: 30,
+    marginTop: 28,
   },
   title: {
-    fontSize: 30,
-    fontWeight: '700',
-    color: '#0f172a',
-    marginBottom: 8,
+    color: palette.text,
+    fontSize: 24,
+    fontWeight: '900',
   },
-  body: {
-    fontSize: 16,
-    color: '#475569',
-    marginBottom: 24,
-  },
-  primaryButton: {
+  titleRow: {
     alignItems: 'center',
-    backgroundColor: '#2563eb',
-    borderRadius: 8,
-    paddingVertical: 14,
+    flexDirection: 'row',
   },
-  primaryButtonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '700',
+  titleIcon: {
+    marginLeft: 8,
+  },
+  subtitle: {
+    color: '#586070',
+    fontSize: 13,
+    marginTop: 12,
+  },
+  button: {
+    marginTop: 8,
   },
 });
 
